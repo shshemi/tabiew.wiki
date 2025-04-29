@@ -213,10 +213,11 @@ At any time during explorations, you can export the current data frame to `csv`,
 ```sql
 :export <format> <path>
 ```
+To export the results into the clipboard, use `$clipboard` as the path.
 
-## Fuzzy Search
+## Search
 
-You can perform fast fuzzy searches across all columns while in table view by pressing `/` to enter the fuzzy search mode. Typing while in search mode filters the data frame according to the entered term. Press `enter` to apply the filter to the data frame. Otherwise, rollback by pressing `esc`.
+You can perform fast exact and fuzzy searches across all columns while in table view by pressing `?` for exact and `/` for fuzzy search to enter the search mode. Typing while in search mode filters the data frame. Press `enter` to apply the filter to the data frame. Otherwise, rollback by pressing `esc`.
 
 ![image not found](images/search.png)
 
