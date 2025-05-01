@@ -157,7 +157,7 @@ WHERE price > 20000 AND bedrooms > 4
 ORDER BY area;
 ```
 
-Additionally, for more complex queries, the selected data frame can be accessed with the name `_` in SQL queries.
+Additionally, the last opened data frame can be accessed with the name `_` in SQL queries.
 ```sql
 SELECT price, area, bedrooms, parking
 FROM _
