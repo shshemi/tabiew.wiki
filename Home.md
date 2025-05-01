@@ -45,7 +45,7 @@ Command pallete is activated by pressing `:`. While in the command pallete, pres
 
 ![image not found](images/command_mode.png)
 
-## Table Navigation & Visualization
+## Table Navigation
 
 Use these key mappings to navigate through and better visualize your data:
 
@@ -97,7 +97,9 @@ Alternatively, you can use a wildcard to open all CSV files in the directory:
 tw *.csv
 ```
 
-You can use `H` (`Shift+h`) to move to the previous tab and `L` (`Shift+l`) to move to the next tab.
+You can use `H` (`Shift+h`) to move to the previous tab and `L` (`Shift+l`) to move to the next tab. Alternatively, `t` opens the side panel to select from all open tabs. 
+
+![image not found](images/tab_panel.png)
 
 ## Query
 
