@@ -223,6 +223,10 @@ You can perform fast exact and fuzzy searches across all columns while in table 
 
 ![image not found](images/search.png)
 
+## Date Inference
+
+Tabiew saves processing by avoid parsing date columns that are not in Coordinated Universal Time (UTC) format. If you wish to force Tabiew into inferring any string column as `Date` or `Datatime`, simply pass `--infer-datetimes` to command line arguments or call `infer-types` command on intended data frame.
+
 ## Scripting
 
 Tabiew supports basic scripting functionality. The script is executed at startup by adding `--script <script_file>` to the command-line arguments. The script must consist of commands only. For example, the following script filters houses with an area between 7500 and 10000, exports the results to `results.csv`, and then exits the application:
