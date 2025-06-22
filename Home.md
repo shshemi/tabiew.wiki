@@ -227,6 +227,63 @@ You can perform fast exact and fuzzy searches across all columns while in table 
 
 Tabiew saves processing by avoid parsing date columns that are not in Coordinated Universal Time (UTC) format. If you wish to force Tabiew into inferring any string column as `Date` or `Datatime`, simply pass `--infer-datetimes` to command line arguments or call `infer-types` command on intended data frame.
 
+## Theme
+
+Tabiew comes with several built-in themes to suit different preferences. If you want to further customize the appearance, you can create your own theme. To get started, run:
+
+```shell
+tw --generate-theme
+```
+
+This command generates a sample theme file at `~/.config/tabiew/theme.toml`. Then, edit this file to adjust colors and styles according to your preferences.
+Once you have customized your theme, you can use it by running Tabiew with the `--theme config` argument:
+
+```shell
+tw housing.csv --theme config
+```
+
+This will load your personalized theme from `~/.config/tabiew/theme.toml`.
+
+### Built-in Themes
+
+You can also use built-in themes by passing the `--theme` argument in the command line. For example, to use the `catppuccin` theme, run:
+
+```shell
+tw housing.csv --theme catppuccin
+```
+
+Below are previews of the available built-in themes:
+
+**Monokai**
+
+![Monokai theme](images/theme-monokai.png "Monokai")
+
+**Argonaut**
+
+![Argonaut theme](images/theme-argonaut.png "Argonaut")
+
+**Nord**
+
+![Nord theme](images/theme-nord.png "Nord")
+
+**Catppuccin**
+
+![Catppuccin theme](images/theme-catppuccin.png "Catppuccin")
+
+**Tokyo Night**
+
+![Tokyo night theme](images/theme-tokyo-night.png "Tokyo Night")
+
+**Chakra Theme**
+
+![Chakra theme](images/theme-chakra.png)
+
+Or use the `terminal` theme to match the colors of your terminal emulator:
+
+```shell
+tw housing.csv --theme terminal
+```
+
 ## Scripting
 
 Tabiew supports basic scripting functionality. The script is executed at startup by adding `--script <script_file>` to the command-line arguments. The script must consist of commands only. For example, the following script filters houses with an area between 7500 and 10000, exports the results to `results.csv`, and then exits the application:
