@@ -39,9 +39,9 @@ tw sample.parquet -f parquet
 
 If no specific format is provided in the argument, Tabiew attempts to infer it based on the file extension.
 
-## Command Pallete
+## Command Palette
 
-Command pallete is activated by pressing `:`. While in the command pallete, press `enter` to execute the entered command or `esc` to return to the table.
+Command palette is activated by pressing `:`. While in the command palette, press `enter` to execute the entered command or `esc` to return to the table.
 
 ![image not found](images/command_mode.png)
 
