@@ -213,7 +213,7 @@ When importing `fwf` files, the following rules apply:
 At any time during explorations, you can export the current data frame to `csv`, `tsv`, `parquet`, `json`, `jsonl`, and `arrow` using the following command:
 
 ```sql
-:export <format> <path>
+export <format> <path>
 ```
 To export the results into the clipboard, use `$clipboard` as the path.
 
@@ -223,9 +223,29 @@ You can perform fast exact and fuzzy searches across all columns while in table 
 
 ![image not found](images/search.png)
 
-## Date Inference
+## Type Inference
+Tabiew accelerates data processing by defaulting to parse only integer and float columns. You can customize this behavior by using the `--infer-types` command-line argument, followed by a list of target types. Suppose you want to infer integer, float, and date columns when opening `housing.csv`. You can do this by specifying:
 
-Tabiew saves processing by avoid parsing date columns that are not in Coordinated Universal Time (UTC) format. If you wish to force Tabiew into inferring any string column as `Date` or `Datatime`, simply pass `--infer-datetimes` to command line arguments or call `infer-types` command on intended data frame.
+```shell
+tw housing.csv --infer-types int float date
+```
+
+Additionally, you can apply type inference to a specific data frame at any time by running the `infer` command with the list of your chosen types. For instance, you can type the following command to infer integer, float, and dates:
+
+```sh
+infer int float date
+```
+
+Currently, supported types include `int`, `float`, `boolean`, `date`, and `datetime`. To include all supported types, simply use `all`.
+
+
+To completely disable type inference, use the `--no-type-inference` command-line argument when starting Tabiew:
+
+```shell
+tw housing.csv --no-type-inference
+```
+
+This ensures that all columns are treated as strings, regardless of their content.
 
 ## Theme
 
