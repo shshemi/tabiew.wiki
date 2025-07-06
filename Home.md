@@ -129,6 +129,20 @@ Table names are chosen based on their file names without the extension. For inst
 
 ![image not found](images/schema.png)
 
+To view the schema and meta information of a single data frame, press `Shift+i` while the data frame is focused. This displays detailed information about the columns, types, and other metadata for the data frame.
+
+![image not found](images/df_schema.png)
+
+## Registering Data Frames
+
+To register the current data frame in the backend for later use, use the `register` command followed by the desired name. For example:
+
+```sh
+register my_dataframe
+```
+
+This makes the data frame accessible by the given name in future SQL queries or commands.
+
 ## Inline Query
 
 Inline queries provide a convenient way to manipulate the current table. These queries are shorter versions of standard SQL executed on the data displayed in the table rather than the entire dataset. Here are the commands to perform inline queries:
