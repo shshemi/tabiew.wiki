@@ -261,6 +261,55 @@ tw housing.csv --no-type-inference
 
 This ensures that all columns are treated as strings, regardless of their content.
 
+
+## Plotting
+
+Tabiew can generate simple visualizations with the current data frame using plotting commands.
+
+### Scatter Plot
+
+Use the `scatter` command to visualize the relationship between two numeric columns, optionally grouping points by a categorical column:
+
+```sh
+scatter <x_column> <y_column> <group_by>
+```
+
+**Example:** Plot `area` vs. `price` in `housing.csv`, coloring points by the `bedrooms` column:
+
+```sh
+scatter area price bedrooms
+```
+
+![Scatter with group by](images/scatter-gb.png "Scatter with group by")
+
+
+If `group_by` is omitted, all points are rendered in a single color:
+
+```sh
+scatter area price
+```
+
+![Scatter](images/scatter-norm.png "Scatter")
+
+### Histogram
+
+Use the `hist` command to view the distribution of a single numeric column:
+
+```sh
+hist <column>
+```
+
+**Example:** Display a histogram of the `price` column:
+
+```sh
+hist price
+```
+
+![Histogram](images/histogram.png "Histogram")
+
+While a plot is focused, you can close it with `q` just like other panels.
+
+
 ## Theme
 
 Tabiew comes with several built-in themes to suit different preferences. If you want to further customize the appearance, you can create your own theme. To get started, run:
