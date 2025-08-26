@@ -65,6 +65,10 @@ Use these key mappings to navigate through and better visualize your data:
 | `End` or `G`| Move to the last row|
 | `e`| Toggle table auto-fit|
 | `f`| Toggle table border|
+| `Alt+w`| Move to the previous word while editing|
+| `Alt+e`| Move to the next word while editing|
+| `Alt+d`| Delete the previous word while editing|
+| `Alt+f`| Dlete the next word while editing|
 
 
 Alternatively, you can use the `goto` command to jump to a specific row, or just start entering the row number, and the app will automatically enter the command for you.
