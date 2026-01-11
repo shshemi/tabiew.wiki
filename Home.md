@@ -1,4 +1,4 @@
-Tabiew is a powerful terminal-based application designed to help you view and query tabular files directly from your command line. It allows to efficiently manipulate and analyze data in various formats, making it an essential tool for data-related professions and enthusiasts alike. The Wiki walks you through the fundamental features and functionalities of Tabiew, enabling you to maximize its potential for your data handling needs.
+Tabiew is a terminal-based application designed to help you view and query tabular files. It allows to efficiently manipulate and analyze data in various formats. The Wiki walks you through the fundamental features and functionalities of Tabiew, enabling you to maximize its potential for your data handling needs.
 
 The following CSV files are used through out the Wiki:
 
@@ -37,11 +37,11 @@ Other than `csv`, Tabiew also supports other formats such as Parquet, JSON, JSON
 tw sample.parquet -f parquet
 ```
 
-If no specific format is provided in the argument, Tabiew attempts to infer it based on the file extension.
+If no format is specified in the argument, Tabiew attempts to infer it based on the file extension.
 
 ## Command Palette
 
-Command palette is activated by pressing `:`. While in the command palette, press `enter` to execute the entered command or `esc` to return to the table.
+Command palette is activated by pressing `:`. While in the command palette you can type to search and filter available commands, navigate the filtered results with `Arrow Up` / `Arrow Down` or `Ctrl+n` / `Ctrl+p`, then press `Enter` to execute the selected command or `Esc` to return to the table.
 
 ![image not found](images/command_mode.png)
 
@@ -51,8 +51,8 @@ Use these key mappings to navigate through and better visualize your data:
 
 |Key Combination|Action|
 |-|-|
-| `k` or `Arrow Up`| Move up one row in the table|
-| `j` or `Arrow Down`| Move down one row in the table|
+| `k` or `Arrow Up` or `Ctrl+p`| Move up one row in the table|
+| `j` or `Arrow Down` or `Ctrl+n` | Move down one row in the table|
 | `h` or `Arrow Left`| Scroll table left|
 | `l` or `Arrow Right`| Scroll table right|
 | `b` | Scroll to the previous column|
@@ -63,27 +63,21 @@ Use these key mappings to navigate through and better visualize your data:
 | `Ctrl+d`| Move down half a page|
 | `Home` or `g`| Move to the first row|
 | `End` or `G`| Move to the last row|
-| `e`| Toggle table auto-fit|
-| `f`| Toggle table border|
-| `Alt+w`| Move to the previous word while editing|
-| `Alt+e`| Move to the next word while editing|
-| `Alt+d`| Delete the previous word while editing|
-| `Alt+f`| Dlete the next word while editing|
 
+If you want to jump, you can jump to specific rows by typing the row number.
 
-Alternatively, you can use the `goto` command to jump to a specific row, or just start entering the row number, and the app will automatically enter the command for you.
+![image not found](images/table_goto.png)
 
 ## Sheet View
 
-By default, all rows are visualized in a single line in the table view. Furthermore, the columns are squeezed to fix the screen if the required table width is larger than the screen. Therefore, to enhance readability, you can open the **sheet view** by pressing the `enter` key. The sheet view allows you to visit each row individually and scroll if it doesn't fit into a page.
+The sheet view allows a more detailed view of a each row. You can open it by pressing the `Enter` key. In sheet view you can inspect the row's full contents.
 
 ![image not found](images/sheet_view.png)
 
-## Sheet View Navigation
 
 When in sheet view, you can scroll up and down in the sheet using `Shift+k` or `Shift+Arrow Up` and  `Shift+j` or `Shift+Arrow Down`.
 
-Press `q` to close the sheet view.
+Press `q` or `escape` to close the sheet view.
 
 ## Opening Multiple Files
 
@@ -103,288 +97,115 @@ tw *.csv
 
 You can use `H` (`Shift+h`) to move to the previous tab and `L` (`Shift+l`) to move to the next tab. Alternatively, `t` opens the side panel to select from all open tabs. 
 
-![image not found](images/tab_panel.png)
+![image not found](images/tab_switcher.png)
 
 ## Query
 
-Tabiew allows you to query your data using SQL for powerful data manipulation and analysis. To perform a query, use the `Q` or `query` command followed by your SQL statement. For example, to query the `housing.csv` for houses priced above $500,000, located near the main road, and with at least 4 bedrooms, use the following command:
+Tabiew allows you to query your data using SQL for powerful data manipulation and analysis. Query popup opens by running the `query` command.
+
+![image not found](images/query_command.png)
+
+After the popup opens, type your SQL query into the input area and press `enter` to execute it. The result data frame will open in a new tab.
+
+![image not found](images/query_view.png)
+
+For example, to query the `housing.csv` for houses priced above $500,000, located near the main road, and with at least 4 bedrooms, use the following command:
 
 ```sql
-Q SELECT * FROM housing WHERE price > 500000 AND mainroad = 'yes' AND bedrooms >= 4
+SELECT * FROM housing WHERE price > 500000 AND mainroad = 'yes' AND bedrooms >= 4
 ```
-
-Or to query `housing.csv` for the average area of houses grouped by the number of bedrooms and bathrooms, use the following command:
-
-```sql
-query SELECT bedrooms, bathrooms, AVG(area) as avg_area FROM housing GROUP BY bedrooms, bathrooms
-```
-
-If it is prefered to open the results in a new tab, use the `tabn` command followed by your SQL statement. For example:
-
-```sql
-tabn SELECT * FROM user WHERE marriage='Married' AND balance < 10000
-```
-
-![image not found](images/new_tab.png)
 
 ## Schema
 
-Table names are chosen based on their file names without the extension. For instance, the table name for `housing.csv` is `housing`. If multiple files have the same name, subsequent files will have `_2`, `_3`, and so on appended to their names. The `schema` command displays all loaded tables.
+The `schema` command displays all loaded tables in the SQL backend.
 
-![image not found](images/schema.png)
+![image not found](images/schema_command.png)
 
-To view the schema and meta information of a single data frame, press `Shift+i` while the data frame is focused. This displays detailed information about the columns, types, and other metadata for the data frame.
+Table names are chosen based on their file names without the extension. For instance, the table name for `housing.csv` is `housing`. If multiple files have the same name, subsequent files will have `_2`, `_3`, and so on appended to their names.
+
+![image not found](images/schema_view.png)
+
+To view the schema and meta information of a single data frame, press `i` while the data frame is focused. This displays detailed information about the columns, types, and other metadata for the data frame.
 
 ![image not found](images/df_schema.png)
 
 ## Registering Data Frames
 
-To register the current data frame in the backend for later use, use the `register` command followed by the desired name. For example:
-
-```sh
-register my_dataframe
-```
-
-This makes the data frame accessible by the given name in future SQL queries or commands.
+To register the current data frame in the backend for later use, use the `register` command.
 
 ## Inline Query
 
-Inline queries provide a convenient way to manipulate the current table. These queries are shorter versions of standard SQL executed on the data displayed in the table rather than the entire dataset. Here are the commands to perform inline queries:
-
-| Command| Example| Description|
-|-|-|-|
-| `S` or `select`| `S price, area, bedrooms, parking` | Select specific columns or functions from the current data frame. |
-| `F` or `filter`| `F price < 20000 AND bedrooms > 4` | Filter the current data frame, keeping rows that match the specified conditions.|
-| `O` or `order` | `O area` | Sort the current data frame by the specified column(s).|
-
-For instance, the chain of
-
-```sql
-S price, area, bedrooms, parking
-F price > 20000
-F bedrooms > 4
-O area
-```
-
-on the complete housing table is equivalent to:
-
-```sql
-SELECT price, area, bedrooms, parking
-FROM housing
-WHERE price > 20000 AND bedrooms > 4
-ORDER BY area;
-```
-
-Additionally, the last opened data frame can be accessed with the name `_` in SQL queries.
-```sql
-SELECT price, area, bedrooms, parking
-FROM _
-WHERE price > 20000 AND bedrooms > 4
-ORDER BY area;
-```
-
-If you need to return the table to its original state, you can use the the `Ctrl+r` key combinatio or `reset` command.
+Inline queries provide a convenient way to manipulate the current data frame. These queries are shorter versions of standard SQL executed on the displayed data frame. If want to go back to the previous data frame (before running the query), press `q`.
 
 ## Importing
 
-After opening Tabiew, you can use the `import` command to import new data frames. The general syntax of the command is as follows:
-
-```sh
-import <format> <path>
-```
-
-For example, to import a `parquet` file, you would use the following command:
-
-```sh
-import parquet sample.parquet
-```
-
-Some formats, like `csv` and `fwf`, accept additional arguments. These arguments can be specified within square brackets `[]` immediately after the format. For example, a TSV file could be imported using the following command:
-
-```sh
-import csv[\t no-header] sample.tsv
-```
-
-It goes without saying that, Not providing arguments for `csv` or `fwf` results in using default arguments instead. You may also pass `$stdin` as the path to read the standard input instead of a file.
-
-### Arguments for `csv` Format
-
-When importing `csv` files, the following rules apply:
-
-- Including `no-header` or `nh` indicates that the target file does not contain a header.
-- The first character in the arguments is treated as the separator character.
-- The second character in the arguments is treated as the quote character.
-- Only `\t` is supported from the escape characters.
-
-### Arguments for `fwf` Format
-
-When importing `fwf` files, the following rules apply:
-
-- Including `no-header` or `nh` indicates that the target file does not contain a header.
-- Including `flexible-width` or `fw` allows the file to be read with flexible column widths.
-- The first positive integer specifies the separator length between columns.
-- Any subsequent positive integers specify the widths of the columns.
-
+The `import` command shows the importer popup which assists you though the process of importing a file into the SQL Backend.
 
 ## Exporting
 
-At any time during explorations, you can export the current data frame to `csv`, `tsv`, `parquet`, `json`, `jsonl`, and `arrow` using the following command:
-
-```sql
-export <format> <path>
-```
-To export the results into the clipboard, use `$clipboard` as the path.
+The `export` command shows the exporter popup which assists you though the process of exporting the current data frame.
 
 ## Search
 
-You can perform fast exact and fuzzy searches across all columns while in table view by pressing `?` for exact and `/` for fuzzy search to enter the search mode. Typing while in search mode filters the data frame. Press `enter` to apply the filter to the data frame. Otherwise, rollback by pressing `esc`.
+You can perform fast exact or fuzzy searches across all columns while in table view by pressing `?`, for exact, or `/`, for fuzzy search, to enter the search. Typing in search filters the data frame. Press `enter` to apply the filter or rollback by pressing `esc`. After applying the filter, you may go back to the previous-to-search data frame by pressing `q`.
 
 ![image not found](images/search.png)
 
-## Type Inference
-Tabiew accelerates data processing by defaulting to parse only integer and float columns. You can customize this behavior by using the `--infer-types` command-line argument, followed by a list of target types. Suppose you want to infer integer, float, and date columns when opening `housing.csv`. You can do this by specifying:
+## Column Type Casting
 
-```shell
-tw housing.csv --infer-types int float date
-```
-
-Additionally, you can apply type inference to a specific data frame at any time by running the `infer` command with the list of your chosen types. For instance, you can type the following command to infer integer, float, and dates:
-
-```sh
-infer int float date
-```
-
-Currently, supported types include `int`, `float`, `boolean`, `date`, and `datetime`. To include all supported types, simply use `all`.
-
-
-To completely disable type inference, use the `--no-type-inference` command-line argument when starting Tabiew:
-
-```shell
-tw housing.csv --no-type-inference
-```
-
-This ensures that all columns are treated as strings, regardless of their content.
-
+Tabiew allows you to cast the type of a column using the Cast command, which opens a popup to assist you in the casting process. After a successful cast, you may press `q` to go back to the previous-to-cast data frame.
 
 ## Plotting
 
-Tabiew can generate simple visualizations with the current data frame using plotting commands.
+Tabiew can generate simple data visualizations from the current data frame.
 
 ### Scatter Plot
 
-Use the `scatter` command to visualize the relationship between two numeric columns, optionally grouping points by a categorical column:
-
-```sh
-scatter <x_column> <y_column> <group_by>
-```
-
-**Example:** Plot `area` vs. `price` in `housing.csv`, coloring points by the `bedrooms` column:
-
-```sh
-scatter area price bedrooms
-```
-
-![Scatter with group by](images/scatter-gb.png "Scatter with group by")
+Use the `ScatterPlot` command opens up a popup to assist you in building the scatter plot.
 
 
-If `group_by` is omitted, all points are rendered in a single color:
+![Scatter with group by](images/scatter_command.png)
 
-```sh
-scatter area price
-```
+At first you need to choose the X axis.
 
-![Scatter](images/scatter-norm.png "Scatter")
+![Scatter with group by](images/scatter_x.png)
+
+Then, the Y axis.
+
+![Scatter with group by](images/scatter_y.png)
+
+Additionally, you can choose the plot to be colored by a third column.
+
+![Scatter with group by](images/scatter_color_by.png)
+
+After these three steps, the scatter plot will be visualized:
+
+![Scatter with group by](images/scatter_plot.png)
 
 ### Histogram
 
-Use the `hist` command to view the distribution of a single numeric column:
+Use the `Histogram` command to open the histogram builder popup.
 
-```sh
-hist <column>
-```
+![Scatter with group by](images/histogram_command.png)
 
-**Example:** Display a histogram of the `price` column:
+At first, you need choose the column.
 
-```sh
-hist price
-```
+![Scatter with group by](images/histogram_column.png)
 
-![Histogram](images/histogram.png "Histogram")
+And then, the number of buckets.
 
-While a plot is focused, you can close it with `q` just like other panels.
+![Scatter with group by](images/histogram_buckets.png)
+
+To visualize the histogram.
+
+![Scatter with group by](images/histogram_plot.png)
 
 
 ## Theme
+Tabiew comes with more than 400 themes (inspired by the ghostty terminal). Use the `ThemeSelector` command to open the theme selector, where you can browse and preview themes live. 
 
-Tabiew comes with several built-in themes to suit different preferences. If you want to further customize the appearance, you can create your own theme. To get started, run:
+![Scatter with group by](images/theme_command.png)
 
-```shell
-tw --generate-theme
-```
+Press `Enter` to commit the highlighted theme or `Esc` to rollback to the previous theme.
 
-This command generates a sample theme file at `~/.config/tabiew/theme.toml`. Then, edit this file to adjust colors and styles according to your preferences.
-Once you have customized your theme, you can use it by running Tabiew with the `--theme config` argument:
-
-```shell
-tw housing.csv --theme config
-```
-
-This will load your personalized theme from `~/.config/tabiew/theme.toml`.
-
-### Built-in Themes
-
-You can also use built-in themes by passing the `--theme` argument in the command line. For example, to use the `catppuccin` theme, run:
-
-```shell
-tw housing.csv --theme catppuccin
-```
-
-Below are previews of the available built-in themes:
-
-**Monokai**
-
-![Monokai theme](images/theme-monokai.png "Monokai")
-
-**Argonaut**
-
-![Argonaut theme](images/theme-argonaut.png "Argonaut")
-
-**Nord**
-
-![Nord theme](images/theme-nord.png "Nord")
-
-**Catppuccin**
-
-![Catppuccin theme](images/theme-catppuccin.png "Catppuccin")
-
-**Tokyo Night**
-
-![Tokyo night theme](images/theme-tokyo-night.png "Tokyo Night")
-
-**Chakra Theme**
-
-![Chakra theme](images/theme-chakra.png)
-
-Or use the `terminal` theme to match the colors of your terminal emulator:
-
-```shell
-tw housing.csv --theme terminal
-```
-
-## Scripting
-
-Tabiew supports basic scripting functionality. The script is executed at startup by adding `--script <script_file>` to the command-line arguments. The script must consist of commands only. For example, the following script filters houses with an area between 7500 and 10000, exports the results to `results.csv`, and then exits the application:
-
-```plaintext
-F area > 7500
-F area < 10000
-export csv results.csv
-q
-```
-
-
-## Help Command
-
-To view all available commands and their descriptions, use the `help` command. This command displays a list of all commands, along with their usage and examples.
-
-![image not found](images/help.png)
+![Scatter with group by](images/theme_preview.png)
