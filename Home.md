@@ -25,25 +25,31 @@ tw housing.csv
 
 This command will load the `housing.csv` file and display the following page:
 
-![image not found](images/main_page.png)
+![image not found](images/main_page.webp)
 
 As shown in the image, the tabular data is displayed in the main table, while the status bar at the bottom provides table properties such as name and shape.
 
 ### Supported formats
 
-In addition to CSV, Tabiew also supports various other formats, including Parquet, JSON, JSON-Line, Arrow, FWF, SQLite, and Logfmt. For instance, to open a parquet file named `sample.parquet`, use the following command:
+In addition to CSV, Tabiew also supports various other formats, including TSV, Parquet, JSON, JSON-Line, Arrow, Avro, FWF, SQLite, Excel, HTML, Markdown, and Logfmt. For instance, to open a parquet file named `sample.parquet`, use the following command:
 
 ```shell
 tw sample.parquet -f parquet
 ```
 
-If no format is specified in the argument, Tabiew attempts to infer it based on the file extension.
+If no format is specified in the argument, Tabiew attempts to infer it based on the file extension. Logfmt has no extension of its own, so it always needs to be given explicitly:
+
+```shell
+tw app.log -f logfmt
+```
 
 ## Command Palette
 
 Command palette is activated by pressing `:`. While in the command palette, you can type to search and filter available commands, navigate the filtered results with `Arrow Up` / `Arrow Down` or `Ctrl+n` / `Ctrl+p`, then press `Enter` to execute the selected command or `Esc` to return to the table.
 
-![image not found](images/command_mode.png)
+![image not found](images/command_mode.webp)
+
+Four of the commands have a shortcut in the palette. Typing `q `, `s `, `o `, or `f `, with the trailing space, skips the list and opens the query, select, order, or filter input directly.
 
 ## Table Navigation
 
@@ -57,25 +63,35 @@ Use these key mappings to navigate through and better visualize your data:
 | `l` or `Arrow Right`| Scroll table right|
 | `b` | Scroll to the previous column|
 | `w` | Scroll to the next column|
+| `_` | Scroll to the first column|
+| `$` | Scroll to the last column|
 | `Page Up` or `Ctrl+b`| Move one page up|
 | `Page Down` or `Ctrl+f`| Move one page down|
 | `Ctrl+u`| Move up half a page|
 | `Ctrl+d`| Move down half a page|
 | `Home` or `g`| Move to the first row|
 | `End` or `G`| Move to the last row|
+| `R` | Move to a random row|
+| `e` | Switch between auto-fit and expanded columns|
 
 If you want to jump, you can jump to specific rows by typing the row number.
 
-![image not found](images/table_goto.png)
+![image not found](images/table_goto.webp)
 
 ## Sheet View
 
 The sheet view allows a more detailed view of each row. You can open it by pressing the `enter` key. In sheet view, you can inspect the row's full contents.
 
-![image not found](images/sheet_view.png)
+![image not found](images/sheet_view.webp)
 
 
 When in sheet view, you can scroll up and down in the sheet using `Shift+k` or `Shift+Arrow Up` and  `Shift+j` or `Shift+Arrow Down`.
+
+Press `f` to switch the row between the default format and JSON. The JSON format keeps the type of each value, so numbers and booleans are not quoted, and nested values are printed as JSON arrays.
+
+![image not found](images/sheet_json.webp)
+
+Press `c` to copy the row to the clipboard. The row is copied in whichever of the two formats is currently shown.
 
 Press `q` or `escape` to close the sheet view.
 
@@ -98,109 +114,243 @@ tw *.csv
 
 You can use `H` (`Shift+h`) to move to the previous tab and `L` (`Shift+l`) to move to the next tab. Alternatively, `t` opens the side panel to select from all open tabs. 
 
-![image not found](images/tab_switcher.png)
+![image not found](images/tab_switcher.webp)
 
 ## Query
 
 Tabiew allows you to query your data using SQL for powerful data manipulation and analysis. Query pop-up opens by running the `Query` command.
 
-![image not found](images/query_command.png)
+![image not found](images/query_command.webp)
 
-After the pop-up opens, type your SQL query into the input area and press `enter` to execute it. The result data frame will open in a new tab.
+After the pop-up opens, type your SQL query into the input area.
 
-![image not found](images/query_view.png)
+![image not found](images/query_picker.webp)
+
+Press `enter` to execute it. The result data frame will open in a new tab.
+
+![image not found](images/query_view.webp)
 
 ## Schema
 
 The `Schema` command displays all loaded tables in the SQL backend.
 
-![image not found](images/schema_command.png)
+![image not found](images/schema_command.webp)
 
 Table names are chosen based on their file names without the extension. For instance, the table name for `housing.csv` is `housing`. If multiple files have the same name, subsequent files will have `_2`, `_3`, and so on appended to their names.
 
-![image not found](images/schema_view.png)
+![image not found](images/schema_view.webp)
 
 To view the schema and meta information of a single data frame, press `i` while the data frame is focused. This displays detailed information about the columns, types, and other metadata for the data frame.
 
-![image not found](images/df_schema.png)
+![image not found](images/df_schema.webp)
 
 ## Registering Data Frames
 
 To register the current data frame in the backend for later use, use the `Register` command.
 
+![image not found](images/register_command.webp)
+
+The pop-up asks for the name that the data frame will be known by in the SQL backend. A name that is already taken is rejected, so pick one that is not in the schema yet.
+
+![image not found](images/register_name.webp)
+
 ## Inline Query
 
 Inline queries provide a convenient way to manipulate the current data frame. These queries are shorter versions of standard SQL executed on the displayed data frame. If you want to go back to the previous data frame (before running the query), press `q`.
+
+There are three of them, and each one asks for the part of the statement that comes after the keyword:
+
+|Command|You type|Runs|
+|-|-|-|
+| `Select`| `price, area, bedrooms`| `SELECT price, area, bedrooms`|
+| `Filter`| `price > 5000000 AND bedrooms >= 4`| `WHERE price > 5000000 AND bedrooms >= 4`|
+| `Order`| `price DESC`| `ORDER BY price DESC`|
+
+The `Sort` command is another name for `Order`. Each inline query pushes a new data frame, so you can run them one after another to build up a result, and press `q` to step back one at a time.
+
+While typing, Tabiew suggests column names and keywords. Press `Tab` to accept a suggestion.
 
 ## Importing
 
 The `Import` command shows the importer pop-up which assists you though the process of importing a file into the SQL Backend.
 
+![image not found](images/import_command.webp)
+
+At first, you need to choose the format of the file.
+
+![image not found](images/import_format.webp)
+
+Then, where the data comes from. Beside a file, Tabiew can also read from the standard input or download the file from a URL.
+
+![image not found](images/import_source.webp)
+
+If you choose a file, the next step asks for its path. The suggestion list below the input follows what you type, and `Tab` completes the highlighted entry.
+
+![image not found](images/import_path.webp)
+
+The remaining steps depend on the format. For CSV, Tabiew asks whether the file has a header row, and then for the separator and the quote character.
+
+![image not found](images/import_header.webp)
+
 ## Exporting
 
 The `Export` command shows the exporter pop-up which assists you though the process of exporting the current data frame.
+
+![image not found](images/export_command.webp)
+
+As with importing, the first step is the format.
+
+![image not found](images/export_format.webp)
+
+After the format-specific steps, you choose where the result goes. You may write it to a file or copy it to the clipboard.
+
+![image not found](images/export_target.webp)
 
 ## Search
 
 You can perform fast exact or fuzzy searches across all columns while in table view by pressing `?`, for exact, or `/`, for fuzzy search, to enter the search. Typing in search filters the data frame. Press `enter` to apply the filter or rollback by pressing `esc`. After applying the filter, you may go back to the previous-to-search data frame by pressing `q`.
 
-![image not found](images/search.png)
+![image not found](images/exact_search.webp)
+
+![image not found](images/fuzzy_search.webp)
 
 ## Column Type Casting
 
-Tabiew allows you to cast the type of a column using the `Cast` command, which opens a pop-up to assist you in the casting process. After a successful cast, you may press `q` to go back to the previous-to-cast data frame.
+Tabiew allows you to cast the type of a column using the `Cast` command, which opens a pop-up to assist you in the casting process.
+
+![image not found](images/cast_command.webp)
+
+At first, you need to choose the column.
+
+![image not found](images/cast_column.webp)
+
+And then, the type to cast it to.
+
+![image not found](images/cast_type.webp)
+
+After a successful cast, you may press `q` to go back to the previous-to-cast data frame.
+
+## Editing in an External Editor
+
+The `Edit` command opens the current data frame in the editor named by your `$EDITOR` environment variable.
+
+![image not found](images/edit_command.webp)
+
+The data frame is handed to the editor as text. Here it is opened in `vi`.
+
+![image not found](images/edit_vi.webp)
+
+When you save and close the editor, the edited data is loaded back as a new data frame. If `$EDITOR` is not set, Tabiew reports an error instead.
 
 ## Plotting
 
-Tabiew can generate simple data visualizations from the current data frame.
+Tabiew can generate simple data visualizations from the current data frame. Press `q` or `escape` to close a plot and go back to the table.
 
 ### Scatter Plot
 
 Use the `ScatterPlot` command opens up a pop-up to assist you in building the scatter plot.
 
 
-![Scatter with group by](images/scatter_command.png)
+![Scatter with group by](images/scatter_command.webp)
 
 At first, you need to choose the X axis.
 
-![Scatter with group by](images/scatter_x.png)
+![Scatter with group by](images/scatter_x.webp)
 
 Then, the Y axis.
 
-![Scatter with group by](images/scatter_y.png)
+![Scatter with group by](images/scatter_y.webp)
 
 Additionally, you can choose the plot to be colored by a third column.
 
-![Scatter with group by](images/scatter_color_by.png)
+![Scatter with group by](images/scatter_color_by.webp)
 
 After these three steps, the scatter plot will be visualized:
 
-![Scatter with group by](images/scatter_plot.png)
+![Scatter with group by](images/scatter_plot.webp)
 
 ### Histogram
 
 Use the `Histogram` command to open the histogram builder pop-up.
 
-![Scatter with group by](images/histogram_command.png)
+![Scatter with group by](images/histogram_command.webp)
 
 At first, you need to choose the column.
 
-![Scatter with group by](images/histogram_column.png)
+![Scatter with group by](images/histogram_column.webp)
 
 And then, the number of buckets.
 
-![Scatter with group by](images/histogram_buckets.png)
+![Scatter with group by](images/histogram_buckets.webp)
 
 To visualize the histogram.
 
-![Scatter with group by](images/histogram_plot.png)
+![Scatter with group by](images/histogram_plot.webp)
+
+If the buckets do not all fit on the screen, scroll through them with `Shift+k` or `Shift+Arrow Up` and `Shift+j` or `Shift+Arrow Down`.
 
 
 ## Theme
 Tabiew comes with more than 400 themes (inspired by the ghostty terminal). Use the `ThemeSelector` command to open the theme selector, where you can browse and preview themes live. 
 
-![Scatter with group by](images/theme_command.png)
+![Scatter with group by](images/theme_command.webp)
 
 Press `Enter` to commit the highlighted theme or `Esc` to rollback to the previous theme.
 
-![Scatter with group by](images/theme_preview.png)
+![Scatter with group by](images/theme_preview.webp)
+
+## Nerd Font Icons
+
+Tabiew can draw icons in the status bar, the pickers, and the file browser using Nerd Font glyphs. This is turned off by default, because the glyphs show up as empty boxes in a font that has not been patched. Use the `ToggleNerdFont` command to turn them on.
+
+![image not found](images/nerd_font_command.webp)
+
+With the icons turned on, the status bar and the pickers use glyphs instead of words.
+
+![image not found](images/nerd_font_on.webp)
+
+And with them turned off, the same view falls back to plain text.
+
+![image not found](images/nerd_font_off.webp)
+
+If you see empty boxes after turning the icons on, your terminal is not using a Nerd Font. Note that the Mono build of the font is the one you want, since the icons in the other builds are drawn double-width and push the table columns out of alignment.
+
+## Table Appearance
+
+Two commands change how the table is drawn:
+
+|Command|Action|
+|-|-|
+| `ToggleBorders`| Show or hide the table borders|
+| `ToggleRowNumbers`| Show or hide the row number column|
+
+`ToggleBorders` hides the border around the table and the status bar.
+
+![image not found](images/table_borders_off.webp)
+
+`ToggleRowNumbers` hides the column of row numbers on the left.
+
+![image not found](images/table_row_numbers_off.webp)
+
+The `FloatingPointPrecision` command sets how many decimals floating point numbers are displayed with. Choosing `Unset` leaves the numbers as they are.
+
+![image not found](images/fp_precision.webp)
+
+## Configuration
+
+Tabiew keeps its settings in `~/.config/tabiew/config.toml`. The file is written every time you change a setting from the command palette, so in most cases you do not need to edit it by hand.
+
+```toml
+theme = "Monokai"
+show_table_borders = true
+show_table_row_numbers = true
+use_nerd_font = false
+fp_precision = -1
+
+[http]
+https_only = false
+```
+
+`fp_precision` accepts `-1`, which leaves floating point numbers untouched, or a number of decimals. Every key is optional, and the ones you leave out fall back to the values above.
+
+If you edit the file while Tabiew is running, the `ReloadConfig` command applies the changes without restarting.
